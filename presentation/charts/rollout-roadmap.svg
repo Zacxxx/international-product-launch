@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <rect width="1400" height="800" fill="#fbf6ee"/>
+  <text x="70" y="85" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#1f2a2a">3-Year Rollout Roadmap</text>
+  <text x="70" y="125" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#5f6a6a">Validate, optimize, then scale</text>
+
+  <line x1="120" y1="400" x2="1280" y2="400" stroke="#c7c0b5" stroke-width="6"/>
+
+  <circle cx="260" cy="400" r="24" fill="#284b63"/>
+  <circle cx="700" cy="400" r="24" fill="#4e7a71"/>
+  <circle cx="1140" cy="400" r="24" fill="#d6a556"/>
+
+  <rect x="120" y="180" width="280" height="170" rx="26" fill="#284b63"/>
+  <text x="160" y="245" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#ffffff">Year 1</text>
+  <text x="160" y="290" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#e7eef1">France beta</text>
+  <text x="160" y="325" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#e7eef1">MVP validation</text>
+
+  <rect x="560" y="180" width="280" height="170" rx="26" fill="#4e7a71"/>
+  <text x="600" y="245" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#ffffff">Year 2</text>
+  <text x="600" y="290" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#e7efed">UK launch</text>
+  <text x="600" y="325" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#e7efed">CRM optimization</text>
+
+  <rect x="1000" y="180" width="280" height="170" rx="26" fill="#d6a556"/>
+  <text x="1040" y="245" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#1f2a2a">Year 3</text>
+  <text x="1040" y="290" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#3d3628">US scale</text>
+  <text x="1040" y="325" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#3d3628">Monetization expansion</text>
+
+  <rect x="120" y="470" width="280" height="160" rx="26" fill="#ffffff" stroke="#d9d0c4"/>
+  <text x="150" y="525" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#284b63">Objectives</text>
+  <text x="150" y="565" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">Onboarding quality</text>
+  <text x="150" y="595" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">Feature usage</text>
+
+  <rect x="560" y="470" width="280" height="160" rx="26" fill="#ffffff" stroke="#d9d0c4"/>
+  <text x="590" y="525" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#4e7a71">Objectives</text>
+  <text x="590" y="565" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">Retention uplift</text>
+  <text x="590" y="595" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">Repeat purchase</text>
+
+  <rect x="1000" y="470" width="280" height="160" rx="26" fill="#ffffff" stroke="#d9d0c4"/>
+  <text x="1030" y="525" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#9b7632">Objectives</text>
+  <text x="1030" y="565" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">CAC discipline</text>
+  <text x="1030" y="595" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5f6a6a">Revenue scale</text>
+</svg>
+

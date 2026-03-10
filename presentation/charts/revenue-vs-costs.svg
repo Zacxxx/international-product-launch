@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f7f4ee"/>
+  <text x="70" y="80" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1f2a2a">Sessei Atelier Companion</text>
+  <text x="70" y="118" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#5c6767">3-year revenue impact vs operating cost (EUR millions)</text>
+
+  <line x1="120" y1="600" x2="1060" y2="600" stroke="#233232" stroke-width="2"/>
+  <line x1="120" y1="170" x2="120" y2="600" stroke="#233232" stroke-width="2"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">
+    <text x="80" y="605">0</text>
+    <text x="70" y="520">0.5</text>
+    <text x="70" y="440">1.0</text>
+    <text x="70" y="360">1.5</text>
+    <text x="70" y="280">2.0</text>
+    <text x="70" y="200">2.5</text>
+  </g>
+
+  <g stroke="#d7d0c3" stroke-width="1">
+    <line x1="120" y1="520" x2="1060" y2="520"/>
+    <line x1="120" y1="440" x2="1060" y2="440"/>
+    <line x1="120" y1="360" x2="1060" y2="360"/>
+    <line x1="120" y1="280" x2="1060" y2="280"/>
+    <line x1="120" y1="200" x2="1060" y2="200"/>
+  </g>
+
+  <g>
+    <rect x="210" y="507.4" width="100" height="92.6" fill="#d6a556"/>
+    <rect x="340" y="457.6" width="100" height="142.4" fill="#d6a556"/>
+    <rect x="470" y="296" width="100" height="304" fill="#d6a556"/>
+
+    <rect x="610" y="468.8" width="100" height="131.2" fill="#284b63"/>
+    <rect x="740" y="420.8" width="100" height="179.2" fill="#284b63"/>
+    <rect x="870" y="296" width="100" height="304" fill="#284b63"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f2a2a">
+    <text x="230" y="635">Y1 Cost</text>
+    <text x="360" y="635">Y2 Cost</text>
+    <text x="490" y="635">Y3 Cost</text>
+    <text x="620" y="635">Y1 Revenue</text>
+    <text x="750" y="635">Y2 Revenue</text>
+    <text x="880" y="635">Y3 Revenue</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f2a2a" font-weight="700">
+    <text x="228" y="495">0.82</text>
+    <text x="358" y="445">0.68</text>
+    <text x="488" y="284">0.77</text>
+    <text x="628" y="456">0.54</text>
+    <text x="758" y="408">1.12</text>
+    <text x="888" y="284">1.90</text>
+  </g>
+
+  <rect x="810" y="85" width="18" height="18" fill="#d6a556"/>
+  <text x="838" y="100" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">Operating cost</text>
+  <rect x="980" y="85" width="18" height="18" fill="#284b63"/>
+  <text x="1008" y="100" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">Revenue impact</text>
+</svg>
+

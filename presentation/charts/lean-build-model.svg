@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f7f3eb"/>
+  <text x="70" y="80" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1f2a2a">Lean Build Economics</text>
+  <text x="70" y="118" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#5c6767">Relative index, internal planning model</text>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1f2a2a">
+    <text x="120" y="210">Traditional build model</text>
+    <text x="120" y="430">AI-first founder-builder model</text>
+  </g>
+
+  <g>
+    <rect x="120" y="240" width="760" height="58" rx="12" fill="#d9d2c5"/>
+    <rect x="120" y="240" width="760" height="58" rx="12" fill="#b85c38"/>
+    <text x="900" y="278" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1f2a2a">100 cost index</text>
+
+    <rect x="120" y="460" width="760" height="58" rx="12" fill="#d9d2c5"/>
+    <rect x="120" y="460" width="441" height="58" rx="12" fill="#284b63"/>
+    <text x="581" y="498" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1f2a2a">58 cost index</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">
+    <text x="120" y="340">Large early team, longer timelines, lower execution density, higher fixed payroll</text>
+    <text x="120" y="560">3 founder-builders, AI-assisted coding, selective specialists, lower fixed cost</text>
+  </g>
+
+  <g>
+    <circle cx="945" cy="255" r="12" fill="#b85c38"/>
+    <text x="968" y="261" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">Traditional model</text>
+    <circle cx="945" cy="290" r="12" fill="#284b63"/>
+    <text x="968" y="296" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">AI-first model</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1f2a2a">
+    <text x="120" y="650">Target principle: minimal CAPEX, maximal rentability</text>
+  </g>
+</svg>

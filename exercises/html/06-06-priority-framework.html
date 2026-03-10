@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 6. Budget Allocation Simulation, Version 2</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    :root {
+      --accent: #4e7a71;
+      --bg: #f4efe6;
+      --paper: #fbf8f2;
+      --ink: #1f2a2a;
+      --muted: #5f6a6a;
+      --line: #ddd5c7;
+    }
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+    }
+    .page {
+      width: 100%;
+      height: 275mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px 12px;
+      position: relative;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0,0,0,.06), transparent 72%);
+    }
+    .eyebrow {
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.08;
+      max-width: 78%;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      font: 400 13px/1.35 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      max-width: 76%;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .value {
+      font: 700 20px/1 Arial, Helvetica, sans-serif;
+      margin-bottom: 4px;
+    }
+    .label {
+      font: 400 11px/1.3 Arial, Helvetica, sans-serif;
+      opacity: .88;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.68);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      line-height: 1.32;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 11px/1.25 Arial, Helvetica, sans-serif;
+    }
+    th, td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: none;
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    .chart-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+    }
+    .chart-title {
+      font: 700 12px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .answer-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .conclusion {
+      font-size: 12.5px;
+      line-height: 1.32;
+      margin: 0;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font: 700 10px/1 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">HEC Master 2 | Sessei Atelier Companion</div>
+    <h1>Exercise 6. Budget Allocation Simulation, Version 2</h1>
+    <p class="subtitle">Priority framework by function and underfunding risk</p>
+    <section class="metrics"><div class="metric"><div class="value">5</div><div class="label">High-priority functions</div></div><div class="metric"><div class="value">Low adoption</div><div class="label">Main risk</div></div><div class="metric"><div class="value">High</div><div class="label">Reserve</div></div></section>
+    <section class="content">
+      <div class="answer-panel">
+        <h2>Answer</h2>
+        <ul><li>Product, marketing, CRM, legal, and contingency are high priority.</li><li>Repair coordination is medium priority but remains important for the luxury promise.</li><li>Authentication is differentiating, but should not crowd out UX or retention investment.</li><li>This framework clarifies what can be delayed and what cannot.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Structured Output</h2>
+        <table>
+          <colgroup>
+            <col style="width: 34%">
+            <col style="width: 66%">
+          </colgroup>
+          <thead><tr><th>Function</th><th>Risk if underfunded</th></tr></thead>
+          <tbody><tr><td>Product</td><td>Weak UX and low adoption</td></tr><tr><td>CRM</td><td>Low repeat revenue</td></tr><tr><td>Legal</td><td>Trust and compliance issues</td></tr><tr><td>Contingency</td><td>Budget overrun</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Priority levels</h2>
+        <div class="chart-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250"><rect width="560" height="250" rx="18" fill="#fbf8f2"/><line x1="48" y1="205" x2="524" y2="205" stroke="#b8b1a7" stroke-width="2"/><rect x="64" y="75.0" width="60" height="130.0" rx="12" fill="#4e7a71"/><text x="94.0" y="67.0" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">95</text><text x="94.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Product</text><rect x="148" y="81.8" width="60" height="123.2" rx="12" fill="#4e7a71"/><text x="178.0" y="73.8" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">90</text><text x="178.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">CRM</text><rect x="232" y="84.6" width="60" height="120.4" rx="12" fill="#4e7a71"/><text x="262.0" y="76.6" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">88</text><text x="262.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Legal</text><rect x="316" y="79.1" width="60" height="125.9" rx="12" fill="#4e7a71"/><text x="346.0" y="71.1" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">92</text><text x="346.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Mkt</text><rect x="400" y="120.2" width="60" height="84.8" rx="12" fill="#4e7a71"/><text x="430.0" y="112.2" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">62</text><text x="430.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Repair</text><rect x="484" y="111.9" width="60" height="93.1" rx="12" fill="#4e7a71"/><text x="514.0" y="103.9" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">68</text><text x="514.0" y="232" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Auth</text></svg>
+        </div>
+        <h2>Assessment takeaway</h2>
+        <p class="conclusion">In a lean model, underfunding retention or compliance is more dangerous than underfunding optional technology prestige.</p>
+      </div>
+    </section>
+    <div class="footer"><span>International Product Launch &amp; Budget</span><span>Exercise 6. Budget Allocation Simulation, Version 2</span></div>
+  </main>
+</body>
+</html>

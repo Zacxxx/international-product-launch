@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 3. Allocation vs Impact Matrix</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    :root {
+      --accent: #d6a556;
+      --bg: #f4efe6;
+      --paper: #fbf8f2;
+      --ink: #1f2a2a;
+      --muted: #5f6a6a;
+      --line: #ddd5c7;
+    }
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+    }
+    .page {
+      width: 100%;
+      height: 275mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px 12px;
+      position: relative;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0,0,0,.06), transparent 72%);
+    }
+    .eyebrow {
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.08;
+      max-width: 78%;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      font: 400 13px/1.35 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      max-width: 76%;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .value {
+      font: 700 20px/1 Arial, Helvetica, sans-serif;
+      margin-bottom: 4px;
+    }
+    .label {
+      font: 400 11px/1.3 Arial, Helvetica, sans-serif;
+      opacity: .88;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.68);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      line-height: 1.32;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 11px/1.25 Arial, Helvetica, sans-serif;
+    }
+    th, td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: none;
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    .chart-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+    }
+    .chart-title {
+      font: 700 12px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .answer-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .conclusion {
+      font-size: 12.5px;
+      line-height: 1.32;
+      margin: 0;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font: 700 10px/1 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">HEC Master 2 | Sessei Atelier Companion</div>
+    <h1>Exercise 3. Allocation vs Impact Matrix</h1>
+    <p class="subtitle">Prioritizing spending based on strategic value</p>
+    <section class="metrics"><div class="metric"><div class="value">4</div><div class="label">Priority items</div></div><div class="metric"><div class="value">2</div><div class="label">Avoid items</div></div><div class="metric"><div class="value">ROI first</div><div class="label">Core insight</div></div></section>
+    <section class="content">
+      <div class="answer-panel">
+        <h2>Answer</h2>
+        <ul><li>Core UX, CRM integration, and care services create high impact at manageable cost.</li><li>Large events and metaverse-heavy features create weak returns at this stage.</li><li>Influencer work should be selective and CAC-driven, not broad awareness spending.</li><li>The matrix supports disciplined capital allocation under uncertainty.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Structured Output</h2>
+        <table>
+          <colgroup>
+            <col style="width: 34%">
+            <col style="width: 66%">
+          </colgroup>
+          <thead><tr><th>Item</th><th>Decision</th></tr></thead>
+          <tbody><tr><td>Core UX and onboarding</td><td>Prioritize</td></tr><tr><td>CRM integration</td><td>Prioritize</td></tr><tr><td>Large physical launch event</td><td>Avoid</td></tr><tr><td>Metaverse buildout</td><td>Avoid</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Impact / cost positioning</h2>
+        <div class="chart-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250"><rect width="560" height="250" rx="18" fill="#fbf8f2"/><line x1="76" y1="200" x2="500" y2="200" stroke="#b8b1a7" stroke-width="2"/><line x1="76" y1="200" x2="76" y2="50" stroke="#b8b1a7" stroke-width="2"/><line x1="288" y1="50" x2="288" y2="200" stroke="#ddd6c8" stroke-dasharray="6 6"/><line x1="76" y1="125" x2="500" y2="125" stroke="#ddd6c8" stroke-dasharray="6 6"/><text x="500" y="228" text-anchor="end" font-family="Arial" font-size="13" fill="#5f6a6a">Cost</text><text x="30" y="62" font-family="Arial" font-size="13" fill="#5f6a6a" transform="rotate(-90 30,62)">Impact</text><circle cx="384.1" cy="152.8" r="12" fill="#d6a556" opacity="0.95"/><text x="400.1" y="157.8" font-family="Arial" font-size="13" fill="#1f2a2a">Core UX</text><circle cx="399.9" cy="162.2" r="12" fill="#4e7a71" opacity="0.95"/><text x="415.9" y="167.2" font-family="Arial" font-size="13" fill="#1f2a2a">CRM</text><circle cx="194.5" cy="92.0" r="12" fill="#d6a556" opacity="0.95"/><text x="210.5" y="97.0" font-family="Arial" font-size="13" fill="#1f2a2a">Events</text><circle cx="162.9" cy="81.2" r="12" fill="#b85c38" opacity="0.95"/><text x="178.9" y="86.2" font-family="Arial" font-size="13" fill="#1f2a2a">Metaverse</text></svg>
+        </div>
+        <h2>Assessment takeaway</h2>
+        <p class="conclusion">This exercise points to the same conclusion as the wider business case: protect high-impact, low-complexity investments first.</p>
+      </div>
+    </section>
+    <div class="footer"><span>International Product Launch &amp; Budget</span><span>Exercise 3. Allocation vs Impact Matrix</span></div>
+  </main>
+</body>
+</html>

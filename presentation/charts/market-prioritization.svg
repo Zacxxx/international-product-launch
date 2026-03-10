@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#fbf8f2"/>
+  <text x="70" y="80" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1f2a2a">Market Prioritization</text>
+  <text x="70" y="118" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#5c6767">Weighted attractiveness score out of 100</text>
+
+  <line x1="140" y1="600" x2="1060" y2="600" stroke="#233232" stroke-width="2"/>
+  <line x1="140" y1="170" x2="140" y2="600" stroke="#233232" stroke-width="2"/>
+
+  <g stroke="#ddd5c7" stroke-width="1">
+    <line x1="140" y1="520" x2="1060" y2="520"/>
+    <line x1="140" y1="440" x2="1060" y2="440"/>
+    <line x1="140" y1="360" x2="1060" y2="360"/>
+    <line x1="140" y1="280" x2="1060" y2="280"/>
+    <line x1="140" y1="200" x2="1060" y2="200"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#405050">
+    <text x="104" y="605">0</text>
+    <text x="95" y="525">20</text>
+    <text x="95" y="445">40</text>
+    <text x="95" y="365">60</text>
+    <text x="95" y="285">80</text>
+    <text x="85" y="205">100</text>
+  </g>
+
+  <rect x="240" y="236" width="180" height="364" rx="14" fill="#284b63"/>
+  <rect x="510" y="252" width="180" height="348" rx="14" fill="#4e7a71"/>
+  <rect x="780" y="218" width="180" height="382" rx="14" fill="#d6a556"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">
+    <text x="305" y="270">84</text>
+    <text x="575" y="286">81</text>
+    <text x="845" y="252">86</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1f2a2a">
+    <text x="290" y="640">France</text>
+    <text x="580" y="640">UK</text>
+    <text x="833" y="640">US</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#5c6767">
+    <text x="210" y="680">Scoring criteria: luxury relevance, digital maturity, acquisition feasibility, upside</text>
+  </g>
+</svg>
+

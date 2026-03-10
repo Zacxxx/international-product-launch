@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 2. Cost Classification Workshop</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    :root {
+      --accent: #4e7a71;
+      --bg: #f4efe6;
+      --paper: #fbf8f2;
+      --ink: #1f2a2a;
+      --muted: #5f6a6a;
+      --line: #ddd5c7;
+    }
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+    }
+    .page {
+      width: 100%;
+      height: 275mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px 12px;
+      position: relative;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0,0,0,.06), transparent 72%);
+    }
+    .eyebrow {
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.08;
+      max-width: 78%;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      font: 400 13px/1.35 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      max-width: 76%;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .value {
+      font: 700 20px/1 Arial, Helvetica, sans-serif;
+      margin-bottom: 4px;
+    }
+    .label {
+      font: 400 11px/1.3 Arial, Helvetica, sans-serif;
+      opacity: .88;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.68);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      line-height: 1.32;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 11px/1.25 Arial, Helvetica, sans-serif;
+    }
+    th, td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: none;
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    .chart-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+    }
+    .chart-title {
+      font: 700 12px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .answer-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .conclusion {
+      font-size: 12.5px;
+      line-height: 1.32;
+      margin: 0;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font: 700 10px/1 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">HEC Master 2 | Sessei Atelier Companion</div>
+    <h1>Exercise 2. Cost Classification Workshop</h1>
+    <p class="subtitle">Distinguishing fixed, variable, one-time, and recurring costs</p>
+    <section class="metrics"><div class="metric"><div class="value">4</div><div class="label">One-time costs</div></div><div class="metric"><div class="value">4</div><div class="label">Recurring costs</div></div><div class="metric"><div class="value">Scope creep</div><div class="label">Main risk</div></div></section>
+    <section class="content">
+      <div class="answer-panel">
+        <h2>Answer</h2>
+        <ul><li>App architecture and legal setup are fixed one-time costs.</li><li>Cloud hosting and blockchain certificate issuance are variable recurring costs.</li><li>Customer support is recurring and must scale with user adoption.</li><li>Misclassifying feature experiments as structural costs would distort profitability.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Structured Output</h2>
+        <table>
+          <colgroup>
+            <col style="width: 34%">
+            <col style="width: 66%">
+          </colgroup>
+          <thead><tr><th>Budget item</th><th>Classification</th></tr></thead>
+          <tbody><tr><td>Initial app architecture</td><td>Fixed / One-time</td></tr><tr><td>Cloud hosting</td><td>Variable / Recurring</td></tr><tr><td>Customer support</td><td>Fixed / Recurring</td></tr><tr><td>Authentication issuance</td><td>Variable / Recurring</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Cost structure split</h2>
+        <div class="chart-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250"><rect width="560" height="250" rx="18" fill="#fbf8f2"/><path d="M 170 170 L 170.00 80.00 A 90 90 0 0 1 242.81 222.90 Z" fill="#4e7a71"/><path d="M 170 170 L 242.81 222.90 A 90 90 0 0 1 117.10 242.81 Z" fill="#d6a556"/><path d="M 170 170 L 117.10 242.81 A 90 90 0 0 1 170.00 80.00 Z" fill="#4e7a71"/><circle cx="170" cy="170" r="48" fill="#fbf8f2"/><rect x="350" y="65" width="18" height="18" rx="4" fill="#4e7a71"/><text x="380" y="80" font-family="Arial" font-size="15" fill="#1f2a2a">Fixed one-time: 35%</text><rect x="350" y="99" width="18" height="18" rx="4" fill="#d6a556"/><text x="380" y="114" font-family="Arial" font-size="15" fill="#1f2a2a">Fixed recurring: 25%</text><rect x="350" y="133" width="18" height="18" rx="4" fill="#4e7a71"/><text x="380" y="148" font-family="Arial" font-size="15" fill="#1f2a2a">Variable recurring: 40%</text></svg>
+        </div>
+        <h2>Assessment takeaway</h2>
+        <p class="conclusion">The most important managerial discipline is keeping optional technology experimentation out of the recurring core cost base.</p>
+      </div>
+    </section>
+    <div class="footer"><span>International Product Launch &amp; Budget</span><span>Exercise 2. Cost Classification Workshop</span></div>
+  </main>
+</body>
+</html>

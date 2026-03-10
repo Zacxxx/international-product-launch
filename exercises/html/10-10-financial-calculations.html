@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 10. Financial Calculations</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    :root {
+      --accent: #4e7a71;
+      --bg: #f4efe6;
+      --paper: #fbf8f2;
+      --ink: #1f2a2a;
+      --muted: #5f6a6a;
+      --line: #ddd5c7;
+    }
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+    }
+    .page {
+      width: 100%;
+      height: 275mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px 12px;
+      position: relative;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0,0,0,.06), transparent 72%);
+    }
+    .eyebrow {
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.08;
+      max-width: 78%;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      font: 400 13px/1.35 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      max-width: 76%;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .value {
+      font: 700 20px/1 Arial, Helvetica, sans-serif;
+      margin-bottom: 4px;
+    }
+    .label {
+      font: 400 11px/1.3 Arial, Helvetica, sans-serif;
+      opacity: .88;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.68);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      line-height: 1.32;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 11px/1.25 Arial, Helvetica, sans-serif;
+    }
+    th, td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: none;
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    .chart-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+    }
+    .chart-title {
+      font: 700 12px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .answer-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px 12px;
+    }
+    .conclusion {
+      font-size: 12.5px;
+      line-height: 1.32;
+      margin: 0;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font: 700 10px/1 Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">HEC Master 2 | Sessei Atelier Companion</div>
+    <h1>Exercise 10. Financial Calculations</h1>
+    <p class="subtitle">ROI, break-even, and simplified NPV logic</p>
+    <section class="metrics"><div class="metric"><div class="value">€2.265M</div><div class="label">Investment</div></div><div class="metric"><div class="value">€1.290M</div><div class="label">Net contribution</div></div><div class="metric"><div class="value">56.9%</div><div class="label">ROI</div></div></section>
+    <section class="content">
+      <div class="answer-panel">
+        <h2>Answer</h2>
+        <ul><li>Simple ROI is calculated as net contribution divided by total investment.</li><li>The project is negative in Year 1 and crosses break-even during Year 2.</li><li>NPV remains sensitive to Year 3 execution and retention performance.</li><li>This supports the case for lean scale and careful capital discipline.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Structured Output</h2>
+        <table>
+          <colgroup>
+            <col style="width: 34%">
+            <col style="width: 66%">
+          </colgroup>
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+          <tbody><tr><td>3-year investment</td><td>€2.265M</td></tr><tr><td>3-year net contribution</td><td>€1.290M</td></tr><tr><td>Simple ROI</td><td>56.9%</td></tr><tr><td>Break-even</td><td>During Year 2</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Financial path</h2>
+        <div class="chart-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250"><rect width="560" height="250" rx="18" fill="#fbf8f2"/><line x1="56" y1="190" x2="520" y2="190" stroke="#b8b1a7" stroke-width="2"/><path d="M 90.0 190.0 L 240.0 133.3 L 390.0 80.0" fill="none" stroke="#4e7a71" stroke-width="5"/><circle cx="90.0" cy="190.0" r="7" fill="#4e7a71"/><text x="90.0" y="178.0" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">-285</text><text x="90.0" y="220" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Y1</text><circle cx="240.0" cy="133.3" r="7" fill="#4e7a71"/><text x="240.0" y="121.3" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">445</text><text x="240.0" y="220" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Y2</text><circle cx="390.0" cy="80.0" r="7" fill="#4e7a71"/><text x="390.0" y="68.0" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#1f2a2a">1130</text><text x="390.0" y="220" text-anchor="middle" font-family="Arial" font-size="13" fill="#5f6a6a">Y3</text></svg>
+        </div>
+        <h2>Assessment takeaway</h2>
+        <p class="conclusion">The calculations confirm that the concept is financially defendable as long as Sessei does not overinvest ahead of customer proof.</p>
+      </div>
+    </section>
+    <div class="footer"><span>International Product Launch &amp; Budget</span><span>Exercise 10. Financial Calculations</span></div>
+  </main>
+</body>
+</html>

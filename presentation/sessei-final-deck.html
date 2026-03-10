@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessei Atelier Companion - Final Deck</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    :root {
+      --bg: #f3eee5;
+      --paper: #fbf7f0;
+      --ink: #1f2a2a;
+      --muted: #647070;
+      --line: #ddd3c5;
+      --blue: #284b63;
+      --sage: #4e7a71;
+      --gold: #d6a556;
+      --clay: #b85c38;
+      --shadow: 0 16px 44px rgba(25, 34, 34, 0.10);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(214,165,86,.18), transparent 24%),
+        linear-gradient(180deg, #f6f0e6 0%, #ece3d5 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .deck {
+      padding: 22px;
+      display: grid;
+      gap: 22px;
+    }
+    .slide {
+      width: 100%;
+      height: calc(210mm - 44px);
+      background: rgba(251,247,240,.96);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      padding: 30px 34px 24px;
+      page-break-after: always;
+    }
+    .slide:last-child { page-break-after: auto; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -100px;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(40,75,99,.08), transparent 66%);
+      pointer-events: none;
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: -80px;
+      bottom: -110px;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(214,165,86,.12), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1, h2 {
+      margin: 0;
+      line-height: 1.04;
+    }
+    h1 {
+      font-size: 50px;
+      max-width: 760px;
+    }
+    h2 {
+      font-size: 36px;
+      max-width: 760px;
+      margin-bottom: 12px;
+    }
+    p, li {
+      font-size: 20px;
+      line-height: 1.38;
+    }
+    .lede {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 24px;
+      margin: 14px 0 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .panel {
+      background: rgba(255,255,255,.68);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font: 700 18px/1.2 Arial, Helvetica, sans-serif;
+      color: var(--blue);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      height: calc(100% - 70px);
+      align-items: stretch;
+    }
+    .hero-box {
+      padding-top: 12px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .metric {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 20px;
+    }
+    .metric .value {
+      font: 700 32px/1 Arial, Helvetica, sans-serif;
+      margin-bottom: 8px;
+    }
+    .metric .label {
+      font: 400 14px/1.35 Arial, Helvetica, sans-serif;
+      color: rgba(255,255,255,.84);
+    }
+    .accent-stack {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .accent-card {
+      border-radius: 24px;
+      padding: 22px;
+      color: #fff;
+      min-height: 130px;
+    }
+    .accent-card h3 {
+      margin: 0 0 12px;
+      font: 700 22px/1.15 Arial, Helvetica, sans-serif;
+      color: inherit;
+    }
+    .accent-card p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+      color: rgba(255,255,255,.9);
+    }
+    .blue { background: var(--blue); }
+    .sage { background: var(--sage); }
+    .gold { background: var(--gold); color: #1f2a2a; }
+    .gold p { color: rgba(31,42,42,.82); }
+    .clay { background: var(--clay); }
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .visual {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 10px;
+    }
+    .visual img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+    .visual.compact img {
+      max-height: 275px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .visual.tight img {
+      max-height: 255px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .quote {
+      font-size: 28px;
+      line-height: 1.28;
+      max-width: 720px;
+    }
+    .kicker {
+      display: inline-block;
+      background: #efe6d8;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: 700 12px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .footer {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      font: 700 11px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .two-col-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .mini {
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .mini .n {
+      font: 700 30px/1 Arial, Helvetica, sans-serif;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .split-bottom {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: stretch;
+    }
+    @media print {
+      .deck { padding: 0; gap: 0; }
+      .slide {
+        height: 210mm;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide">
+      <div class="eyebrow">HEC Master 2 Final Assessment</div>
+      <div class="hero-grid">
+        <div class="hero-box">
+          <span class="kicker">Sessei Atelier Companion</span>
+          <h1>Luxury tech, built with capital discipline.</h1>
+          <p class="lede">A lean international launch plan for a premium digital atelier companion designed to increase retention, personalization revenue, and brand trust.</p>
+          <div class="metric-grid">
+            <div class="metric"><div class="value">€2.265M</div><div class="label">3-year investment envelope</div></div>
+            <div class="metric"><div class="value">56.9%</div><div class="label">Simple 3-year ROI</div></div>
+            <div class="metric"><div class="value">Y2</div><div class="label">Break-even target</div></div>
+            <div class="metric"><div class="value">3</div><div class="label">Priority launch markets</div></div>
+          </div>
+        </div>
+        <div class="accent-stack">
+          <div class="accent-card blue">
+            <h3>What we are launching</h3>
+            <p>A premium app combining personalization, care, digital wardrobe, and authenticated provenance.</p>
+          </div>
+          <div class="accent-card sage">
+            <h3>How we build it</h3>
+            <p>AI-first delivery, 3 founder-builder profiles, and targeted external leverage.</p>
+          </div>
+          <div class="accent-card gold">
+            <h3>Why it matters</h3>
+            <p>Minimal CAPEX, stronger loyalty economics, and a differentiated luxury-service layer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>1</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Problem</div>
+      <h2>The current luxury journey is still too transactional.</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Customer friction</h3>
+          <ul>
+            <li>Fit, styling, and care uncertainty reduce confidence.</li>
+            <li>Authenticity and provenance increasingly matter.</li>
+            <li>Post-purchase service rarely feels premium or continuous.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Business opportunity</h3>
+          <ul>
+            <li>Increase average order value through personalization.</li>
+            <li>Improve repeat purchase through wardrobe curation and lifecycle care.</li>
+            <li>Turn trust into a monetizable service advantage.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="quote">The app is not an accessory to e-commerce. It is the operating system for a longer, more profitable luxury relationship.</p>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>2</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Concept</div>
+      <h2>The product architecture is simple: four premium services, one value engine.</h2>
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="panel"><h3>Digital wardrobe</h3><p>AI-guided combinations, cross-styling, and curated buying logic.</p></div>
+        <div class="panel"><h3>Lifecycle and care</h3><p>Repair booking, maintenance guidance, and after-sales continuity.</p></div>
+        <div class="panel"><h3>Personalization and provenance</h3><p>Customization choices plus a digital certificate of authenticity.</p></div>
+      </div>
+      <div class="visual compact" style="margin-top:16px;">
+        <img src="charts/value-engine.svg" alt="Value engine">
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>3</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Build Model</div>
+      <h2>Build the app like a modern product company, not a slow corporate IT project.</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Operating principles</h3>
+          <ul>
+            <li>Use AI to accelerate coding, testing, documentation, and iteration.</li>
+            <li>Launch an MVP first and phase complexity after validation.</li>
+            <li>Keep strategic product ownership in-house; outsource only specialist modules.</li>
+          </ul>
+          <div class="mini-metrics">
+            <div class="mini"><div class="n">3</div><div>Founder-builder hires</div></div>
+            <div class="mini"><div class="n">1</div><div>Product / brand lead</div></div>
+            <div class="mini"><div class="n">0</div><div>Need for a large Year 1 engineering org</div></div>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="charts/talent-model.svg" alt="Talent model">
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>4</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Partnership Thesis</div>
+      <h2>Avalanche is not the story. It is the infrastructure and talent lever behind the story.</h2>
+      <div class="grid-2">
+        <div class="accent-card blue">
+          <h3>Avalanche partnership</h3>
+          <p>Use Avalanche for the certificate and provenance layer, positioned as luxury authentication infrastructure rather than a crypto-first consumer proposition.</p>
+        </div>
+        <div class="accent-card clay">
+          <h3>Hackathon strategy</h3>
+          <p>Run a Sessei x Avalanche hackathon to test certificate flows, source low-cost prototypes, and recruit the strongest builders into the delivery funnel.</p>
+        </div>
+      </div>
+      <div class="two-col-list" style="margin-top:18px;">
+        <div class="panel">
+          <h3>Why this is smart</h3>
+          <ul>
+            <li>Access to technical credibility without building from zero.</li>
+            <li>Cheaper experimentation on the provenance layer.</li>
+            <li>Stronger recruiting pipeline for web3-capable profiles.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>What we avoid</h3>
+          <ul>
+            <li>Speculative crypto positioning.</li>
+            <li>Heavy internal blockchain payroll before proof of usage.</li>
+            <li>Overcomplicating the customer message.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>5</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Go-to-Market</div>
+      <h2>Three markets. One sequencing rule: validate first, scale later.</h2>
+      <div class="visual">
+        <img src="charts/rollout-roadmap.svg" alt="Rollout roadmap">
+      </div>
+      <div class="two-col-list" style="margin-top:18px;">
+        <div class="panel">
+          <h3>Priority markets</h3>
+          <ul>
+            <li>France for product validation and brand control.</li>
+            <li>UK for digitally mature luxury demand.</li>
+            <li>US for large upside once CAC and retention are proven.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Channel logic</h3>
+          <ul>
+            <li>Existing customer base and owned CRM first.</li>
+            <li>Creator and luxury-press amplification second.</li>
+            <li>Paid scale only after unit economics become reliable.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Financial Logic</div>
+      <h2>The business model wins by improving the quality of revenue, not just the quantity of traffic.</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Revenue drivers</h3>
+          <ul>
+            <li>Higher average order value through personalization.</li>
+            <li>Higher repeat purchase through wardrobe guidance.</li>
+            <li>Repair and premium after-sales services.</li>
+            <li>Authenticated limited drops and trust-led conversion.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Capital rule</h3>
+          <p>Spend only where capital improves retention, trust, or monetization. Avoid prestige technology that does not move a measurable luxury KPI.</p>
+        </div>
+      </div>
+      <div class="split-bottom">
+        <div class="panel">
+          <h3>Management interpretation</h3>
+          <ul>
+            <li>Year 1 is intentionally investment-heavy.</li>
+            <li>Year 2 absorbs the build cost and reaches break-even.</li>
+            <li>Year 3 scales only after the model is financially credible.</li>
+          </ul>
+        </div>
+        <div class="visual tight">
+          <img src="charts/revenue-vs-costs.svg" alt="Revenue versus costs">
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>7</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Investment Case</div>
+      <h2>This is a disciplined luxury-tech investment with a visible route to profitability.</h2>
+      <div class="mini-metrics">
+        <div class="mini"><div class="n">€2.265M</div><div>3-year investment</div></div>
+        <div class="mini"><div class="n">€1.290M</div><div>3-year net contribution</div></div>
+        <div class="mini"><div class="n">56.9%</div><div>Simple ROI</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="panel">
+          <h3>Why the numbers work</h3>
+          <ul>
+            <li>Year 1 remains controlled and build-heavy.</li>
+            <li>Year 2 benefits from lower build cost and stronger retention economics.</li>
+            <li>Year 3 scales the model once confidence in usage and CAC is higher.</li>
+          </ul>
+        </div>
+        <div class="visual compact">
+          <img src="charts/market-prioritization.svg" alt="Market prioritization">
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>8</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Risk Control</div>
+      <h2>The real risk is not the idea. The real risk is overbuilding too early.</h2>
+      <div class="grid-3">
+        <div class="accent-card blue">
+          <h3>Scope creep</h3>
+          <p>Mitigation: MVP-first roadmap and hard release gates.</p>
+        </div>
+        <div class="accent-card sage">
+          <h3>US CAC inflation</h3>
+          <p>Mitigation: scale only after France and UK economics are validated.</p>
+        </div>
+        <div class="accent-card clay">
+          <h3>Blockchain confusion</h3>
+          <p>Mitigation: lead with “digital certificate of authenticity,” not crypto language.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px;">
+        <h3>Management rule</h3>
+        <p>The project should only expand in feature depth or geographic breadth when the prior stage has demonstrated usage, retention, and acceptable acquisition economics.</p>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>9</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Recommendation</div>
+      <h2>Recommendation: launch now, but launch lean.</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>What we approve</h3>
+          <ul>
+            <li>A France-first MVP launch.</li>
+            <li>Three founder-builder hires.</li>
+            <li>Avalanche partnership for provenance infrastructure.</li>
+            <li>A Sessei x Avalanche hackathon as prototype and recruiting engine.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>What we reject</h3>
+          <ul>
+            <li>Large fixed engineering payroll before proof.</li>
+            <li>Crypto-forward customer positioning.</li>
+            <li>US scale before retention and CAC are proven.</li>
+            <li>Feature-heavy launch without a clear monetization logic.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="quote" style="margin-top:24px;">Minimal CAPEX. Maximal rentability. Luxury, built intelligently.</p>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>10</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Closing</div>
+      <h2>The strategic upside is clear: this app can become Sessei’s most efficient loyalty asset.</h2>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="accent-card gold">
+          <h3>Board-level rationale</h3>
+          <p>Financially credible, brand-consistent, and scalable without disproportionate upfront capital.</p>
+        </div>
+        <div class="accent-card blue">
+          <h3>Final line</h3>
+          <p>Approve the lean launch plan, validate in France, and scale only when the economics justify it.</p>
+        </div>
+      </div>
+      <div class="footer"><span>Sessei Atelier Companion</span><span>11</span></div>
+    </section>
+  </main>
+</body>
+</html>
